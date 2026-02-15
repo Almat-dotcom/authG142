@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="container">
+  <div class="row">
+    <div class="col-md-12">
+      <header th:replace="header :: header"></header>
+
+      <div class="row mt-4">
+        <div class="offset-1">
+          <h1>User <span th:text="${user.getFullName()}"></span></h1>
+        </div>
+      </div>
+
+      <h3> Assigned roles: </h3>
+      <div class="d-flex">
+        <div class="card me-3" th:each="ing : ${user.getPermissions()}">
+          <form class="d-flex px-2 py-2" method="post" th:action="@{'/delete-role'}">
+            <button type="submit" class="btn btn-danger me-2">-</button>
+            <input type="hidden" name="role_id" th:value="${ing.getId()}">
+            <input type="hidden" name="user_id" th:value="${user.getId()}">
+            <span class="mt-2" th:text="${ing.name}"></span>
+          </form>
+        </div>
+      </div>
+
+      <h3 class="mt-4"> Available roles: </h3>
+      <div class="d-flex mb-5">
+        <div class="card me-3" th:each="av : ${availableRoles}">
+          <!-- Эта форма назначает машине категорию -->
+          <form class="d-flex px-2 py-2" method="post" th:action="@{'/assign-role'}">
+            <button type="submit" class="btn btn-success me-2">+</button>
+            <input type="hidden" name="role_id" th:value="${av.getId()}">
+            <input type="hidden" name="user_id" th:value="${user.getId()}">
+            <span class="mt-2" th:text="${av.getName()}"></span>
+          </form>
+        </div>
+      </div>
+
+      <!--      <footer th:replace="footer :: footer"></footer>-->
+    </div>
+  </div>
+</div>
+</body>
+</html>
