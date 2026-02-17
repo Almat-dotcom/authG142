@@ -1,5 +1,6 @@
 package kz.bitlab.authG142.controller;
 
+import kz.bitlab.authG142.dto.RegistrRequestDTO;
 import kz.bitlab.authG142.model.Permission;
 import kz.bitlab.authG142.model.Post;
 import kz.bitlab.authG142.model.User;
@@ -11,10 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import javax.management.relation.Role;
 import java.util.List;
@@ -78,5 +76,36 @@ public class ManagementController {
         u.getPermissions().add(p);
         userRepository.save(u);
         return "redirect:/users";
+    }
+
+    @PostMapping("/registration")
+    public String registr(@RequestParam(name = "user_email") String email,
+                          @RequestParam(name = "user_password") String password,
+                          @RequestParam(name = "user_repeat_password") String rePassword,
+                          @RequestParam(name = "user_full_name") String fullName) {
+        Boolean res = userService.signUp(email, password, rePassword, fullName);
+        if (res == null) {
+            return "redirect:/sign-up?emailError";
+        }
+        if (res) {
+            return "redirect:/sign-up?success";
+        } else {
+            return "redirect:/sign-up?passwordError";
+        }
+    }
+
+    @PostMapping("/update-password")
+    public String registr(@RequestParam(name = "user_old_password") String oldPass,
+                          @RequestParam(name = "user_new_password") String newPass,
+                          @RequestParam(name = "user_repeat_new_password") String reNewPass) {
+        Boolean res = userService.updatePassword(oldPass, newPass, reNewPass);
+        if (res == null) {
+            return "redirect:/change-password?oldPasswordError";
+        }
+        if (res) {
+            return "redirect:/change-password?success";
+        } else {
+            return "redirect:/change-password?newPasswordError";
+        }
     }
 }

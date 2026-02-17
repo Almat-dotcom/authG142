@@ -35,7 +35,7 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(
                         auth -> auth
-                                .requestMatchers("/sign-in", "/entering").anonymous()
+                                .requestMatchers("/sign-in", "/entering","/sign-up","/registration").anonymous()
                                 .requestMatchers("/css/**", "/js/**").permitAll()
 //                                .requestMatchers("/al/**").hasAnyAuthority("adlsb")
 //                                .requestMatchers("/posts").hasAnyAuthority("ROLE_MANAGER", "ROLE_ADMIN")
